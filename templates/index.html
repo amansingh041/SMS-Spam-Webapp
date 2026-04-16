@@ -57,6 +57,13 @@
             font-size: 20px;
             font-weight: bold;
         }
+        .spam {
+            color: red;
+        }
+
+        .ham {
+            color: green;
+        }
     </style>
 </head>
 
@@ -71,15 +78,17 @@
 
 
         <form action="/predict" method="POST">
-            <textarea name="message" placeholder="Enter your SMS here..."></textarea>
+            <textarea name="message" placeholder="Enter your SMS here..." required></textarea>
             <br>
             <button type="submit">Check Message</button>
         </form>
 
-        <!-- Result will come from backend -->
-        <div class="result">
-            {{ prediction_text }}
-        </div>
+        <!-- Show result only if available -->
+        {% if prediction_text %}
+            <div class="result {% if 'Not Spam' in prediction_text %} ham {% else %} spam {% endif %}">
+                {{ prediction_text }}
+            </div>
+        {% endif %}
                 <div style="text-align: left;">
                     <h3><ul>How it works:</ul></h3>
                     <li>Text is preprocessed using Porter Stemmer</li>
